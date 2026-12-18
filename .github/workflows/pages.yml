@@ -18,10 +18,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install Fledge
+      - name: Build Fledge from source (until 1.0 has a release; then install.sh)
+        env:
+          FLEDGE_REF: 26589571e460918e39818c6c115766e7fcf80d18  # pinned commit of chromealex/fledge with the package tools
         run: |
-          curl -fsSL https://raw.githubusercontent.com/chromealex/fledge/main/install.sh | sh
-          echo "$HOME/.fledge/bin" >> "$GITHUB_PATH"
+          git clone -q https://github.com/chromealex/fledge "$RUNNER_TEMP/fledge"
+          git -C "$RUNNER_TEMP/fledge" checkout -q "$FLEDGE_REF"
+          cargo build --release -q --manifest-path "$RUNNER_TEMP/fledge/Cargo.toml"
+          echo "$RUNNER_TEMP/fledge/target/release" >> "$GITHUB_PATH"
       - run: fledge run tools/site.fdg . _site && cp -r schema _site/
       - uses: actions/upload-pages-artifact@v3
         with:
