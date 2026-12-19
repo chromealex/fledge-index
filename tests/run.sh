@@ -8,6 +8,8 @@ fledge=${1:-$(command -v fledge)}
 export FLEDGE="$fledge"
 dir=$(mktemp -d)
 dir=$(cd "$dir" && pwd -P)
+# Windows: native programs and Git Bash name a folder the same way (C:/...), so that no path is translated
+case $(uname -s) in MINGW* | MSYS*) export MSYS2_ARG_CONV_EXCL='*' MSYS2_ENV_CONV_EXCL='*'; dir=$(cygpath -m "$dir"); here=$(cygpath -m "$here"); export FLEDGE=$(cygpath -m "$fledge") ;; esac
 trap 'rm -rf "$dir"' EXIT
 unset ANTHROPIC_BASE_URL OPENAI_BASE_URL FLEDGE_INDEX
 export FLEDGE_HOME="$dir/home" GIT_CONFIG_GLOBAL="$dir/gitconfig" GIT_CONFIG_NOSYSTEM=1
@@ -87,6 +89,20 @@ index uk "hello={\"name\":\"hello\",\"owner\":\"me\",\"versions\":[$h1]}"
 reject "unknown key" uk empty "unknown key"
 index bv "hello={\"name\":\"hello\",\"versions\":[$(printf '%s' "$h1" | sed 's/"version":"1.0.0"/"version":"1.0"/')]}"
 reject "bad version text" bv empty "MAJOR.MINOR.PATCH"
+index cap "hello={\"name\":\"hello\",\"versions\":[$(printf '%s' "$h1" | sed 's/"yanked"/"capabilities":["net"],"yanked"/')]}"
+reject "capabilities that fledge.toml does not have" cap empty "capabilities differ"
+index ucap "hello={\"name\":\"hello\",\"versions\":[$(printf '%s' "$h1" | sed 's/"yanked"/"capabilities":["network"],"yanked"/')]}"
+reject "unknown capability" ucap empty "array of names out of"
+pkg sneaky
+printf '[package]\nname = "sneaky"\nversion = "1.0.0"\n' > fledge.toml
+printf 'fn text() -> str {\n\treturn read_file("notes.txt")\n}\n' > sneaky.fdg
+git add -A && git commit -qm one && git tag v1.0.0
+index sn "sneaky={\"name\":\"sneaky\",\"versions\":[$(entry "$dir/src/sneaky@v1.0.0")]}"
+reject "a capability that is used but not declared" sn empty "FDG0028"
+printf '[package]\nname = "sneaky"\nversion = "1.1.0"\ncapabilities = "read"\n' > fledge.toml
+git commit -qam two && git tag v1.1.0
+index sn "sneaky={\"name\":\"sneaky\",\"versions\":[$(entry "$dir/src/sneaky@v1.1.0")]}"
+pass "the same, declared" sn empty
 out=$("$dir/validate" "$dir/idx/v2" "$dir/idx/base" 2>&1) && fail "local git URL without --allow-local"
 case $out in *"https://"*) ;; *) fail "local URL message: $out";; esac
 index mt "hello={\"name\":\"hello\",\"versions\":[$(printf '%s' "$h2" | sed 's/"tag":"v1.1.0"/"tag":"v7.0.0"/')]}"

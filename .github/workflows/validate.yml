@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Build Fledge from source (until 1.0 has a release; then install.sh)
         env:
-          FLEDGE_REF: 26589571e460918e39818c6c115766e7fcf80d18  # pinned commit of chromealex/fledge with the package tools
+          FLEDGE_REF: 6d5b0ff6c4c27416ae071e2fa2492bb05d704696  # pinned commit of chromealex/fledge with the package tools
         run: |
           git clone -q https://github.com/chromealex/fledge "$RUNNER_TEMP/fledge"
           git -C "$RUNNER_TEMP/fledge" checkout -q "$FLEDGE_REF"
