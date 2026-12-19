@@ -1,0 +1,17 @@
+{
+  "name": "example_package",
+  "description": "A small example package: turns titles into names for links and files.",
+  "repository": "https://github.com/chromealex/fledge-example-package",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "git": "https://github.com/chromealex/fledge-example-package.git",
+      "tag": "v0.1.0",
+      "rev": "7e68ad7adf545bd3fb913262d4b0e9c220a70e99",
+      "hash": "sha256-b40143d78cffcc948fc7b8334e96025d3ec4e96c4d2035c98b694e7970d7792e",
+      "deps": {},
+      "capabilities": [],
+      "yanked": false
+    }
+  ]
+}
