@@ -1,0 +1,17 @@
+{
+  "name": "fledge_vector",
+  "description": "Camera transforms, matrices and quaternions for Fledge.",
+  "repository": "https://github.com/chromealex/fledge-vector",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "rev": "e25441fc2e045ff0c4350b363d30d770ab6e13a7",
+      "hash": "sha256-b372dfe5dea9bf4bd0a7a00af90d40df8a0efebb07b32d30d3c6f6c812806d2e",
+      "deps": {},
+      "yanked": false,
+      "git": "https://github.com/chromealex/fledge-vector.git",
+      "capabilities": []
+    }
+  ]
+}

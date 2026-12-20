@@ -1,0 +1,17 @@
+{
+  "name": "fledge_url",
+  "description": "URL parsing, query strings and percent encoding for Fledge.",
+  "repository": "https://github.com/chromealex/fledge-url",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "rev": "bf94b997f42240bfe18d6290b297b149f44cf98f",
+      "hash": "sha256-661d13e6311fce399153a2c868133664081e9496aacf3fbfe69af6a182ea16f8",
+      "deps": {},
+      "yanked": false,
+      "git": "https://github.com/chromealex/fledge-url.git",
+      "capabilities": []
+    }
+  ]
+}
