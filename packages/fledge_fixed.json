@@ -1,0 +1,17 @@
+{
+  "name": "fledge_fixed",
+  "description": "Signed Q16 and Q32 fixed-point arithmetic for Fledge.",
+  "repository": "https://github.com/chromealex/fledge-fixed",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "rev": "9884936cdd834a00938166534b0175d6b8ee15a8",
+      "hash": "sha256-394f4b73286f4ca9955a80c6fc1fb3af678402299aea8734feff713d55bd5fb8",
+      "deps": {},
+      "yanked": false,
+      "git": "https://github.com/chromealex/fledge-fixed.git",
+      "capabilities": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fledge_html",
+  "description": "HTML escaping and templates for Fledge.",
+  "repository": "https://github.com/chromealex/fledge-html",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "rev": "75581add38de15b93011c15e788b0b8728fcfeed",
+      "hash": "sha256-c7456348f988644eb031fa64ab85d90051d2ae381c293f098ef9a3a466adb344",
+      "deps": {},
+      "yanked": false,
+      "git": "https://github.com/chromealex/fledge-html.git",
+      "capabilities": []
+    }
+  ]
+}
