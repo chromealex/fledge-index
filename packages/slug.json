@@ -1,0 +1,17 @@
+{
+  "name": "slug",
+  "description": "Turn Unicode titles into readable URL labels.",
+  "repository": "https://github.com/chromealex/fledge-slug",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "git": "https://github.com/chromealex/fledge-slug.git",
+      "tag": "v0.1.0",
+      "rev": "1b02442d76ab484237af2de47ff044d13a82ab9e",
+      "hash": "sha256-7d4e7f2a85696963114dcb17e99b38a445357f70afce55f61a3ebfe41fa34c95",
+      "deps": {},
+      "yanked": false,
+      "capabilities": []
+    }
+  ]
+}
